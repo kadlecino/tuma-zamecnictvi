@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zámečnictví Tůma – brány, ploty a zábradlí na míru | Kamenický Šenov</title>
+<meta name="description" content="Brány, ploty, zábradlí, schodiště a ocelové konstrukce na míru. Tůma Tomáš s.r.o., Kamenický Šenov a okolí. Tel. 777 132 966.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --antracit:#353B40;
+  --antracit-2:#2A2F33;
+  --zinek:#E9ECEB;
+  --plech:#F6F7F6;
+  --ocel:#6E7A80;
+  --linka:#C5CBCB;
+  --ink:#1D2125;
+  --oblouk:#3AA6D9;
+  --oblouk-tmavy:#1F6F98;
+  --disp:"Big Shoulders Display",Impact,sans-serif;
+  --text:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--zinek);color:var(--ink);font:400 1.0625rem/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oblouk);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:.95;margin:0;letter-spacing:.005em}
+h2{font-size:clamp(2.4rem,5vw,3.6rem)}
+h3{font-size:1.65rem;font-weight:800}
+p{margin:0}
+
+/* tlačítka */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:0 1.5rem;border-radius:4px;font:700 1.05rem/1 var(--text);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.btn svg{width:1.15rem;height:1.15rem}
+.btn-arc{background:var(--oblouk);color:var(--ink)}
+.btn-arc:hover{background:#68BEE6}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{border-color:#fff}
+.btn-dark{background:var(--antracit);color:#fff}
+.btn-dark:hover{background:var(--ink)}
+
+/* hlavička */
+.top{position:absolute;inset:0 0 auto;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem}
+.logo{font:800 1.6rem/1 var(--disp);color:#fff;text-decoration:none;letter-spacing:.02em}
+.logo small{display:block;font:500 .8rem/1.3 var(--text);color:#AEB7BB;letter-spacing:0}
+.top nav{display:flex;gap:1.75rem;align-items:center}
+.top nav a{color:#D5DADC;text-decoration:none;font-weight:500;font-size:.98rem}
+.top nav a:hover{color:#fff}
+.top nav .tel{color:#fff;font-weight:700}
+
+/* úvod */
+.hero{background:var(--antracit);color:#fff;position:relative;overflow:hidden;padding:8.5rem 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:end}
+.hero-copy{padding-bottom:5.5rem}
+.hero h1{font-size:clamp(3.2rem,8vw,6.4rem);line-height:.88}
+.hero .lead{margin-top:1.6rem;max-width:30rem;font-size:1.2rem;color:#D5DADC}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+.hero .where{margin-top:1.6rem;color:#AEB7BB;font-size:.95rem}
+.gate{width:100%;height:auto;overflow:visible}
+.gate .bar,.gate .rail,.gate .frame{fill:none;stroke:#C9D0D3;stroke-width:3}
+.gate .frame{stroke-width:5}
+.gate .post{fill:#4A5258;stroke:#C9D0D3;stroke-width:2}
+.gate .dim{stroke:var(--oblouk);stroke-width:1.5;fill:none}
+.gate .dimtxt{fill:var(--oblouk);font:600 17px var(--text)}
+.gate .ground{stroke:#59626A;stroke-width:2}
+.gate .hatch{stroke:#4A5258;stroke-width:1.5}
+@media (prefers-reduced-motion:no-preference){
+  .gate .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:kresli .9s cubic-bezier(.6,0,.2,1) forwards;animation-delay:var(--d,0s)}
+  .gate .fade{opacity:0;animation:obj .5s ease forwards;animation-delay:var(--d,0s)}
+  @keyframes kresli{to{stroke-dashoffset:0}}
+  @keyframes obj{to{opacity:1}}
+}
+
+/* sekce */
+section{padding:6rem 0}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3.25rem}
+.head p{color:#4C565C;max-width:34rem}
+
+/* co vyrábím */
+.items{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--antracit)}
+.item{padding:2rem 1.75rem 2.25rem 0;border-bottom:1px solid var(--linka)}
+.item:not(:nth-child(3n+1)){padding-left:1.75rem;border-left:1px solid var(--linka)}
+.item svg{width:100%;max-width:190px;height:90px;margin-bottom:1.4rem}
+.item svg *{fill:none;stroke:var(--antracit);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.item svg .k{stroke:var(--oblouk-tmavy);stroke-width:1.4;stroke-dasharray:4 4}
+.item p{margin-top:.6rem;color:#4C565C}
+.item a{display:inline-block;margin-top:1rem;font-weight:700;color:var(--oblouk-tmavy);text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* postup */
+.postup{background:var(--plech)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:krok}
+.steps li{position:relative;padding:3.4rem 1.5rem 0 0;counter-increment:krok}
+.steps li::before{content:counter(krok);position:absolute;top:0;left:0;font:800 2.4rem/1 var(--disp);color:var(--oblouk-tmavy)}
+.steps li::after{content:"";position:absolute;top:1.15rem;left:2.4rem;right:1rem;border-top:2px dashed var(--linka)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.45rem}
+.steps p{margin-top:.5rem;color:#4C565C;font-size:1rem}
+
+/* realizace */
+.photos{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:1rem}
+.ph{position:relative;border:2px dashed var(--ocel);border-radius:4px;display:flex;align-items:flex-end;padding:1.1rem;color:#4C565C;font-size:.95rem;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(110,122,128,.09) 14px 15px)}
+.ph b{display:block;color:var(--ink);font:800 1.4rem/1 var(--disp);margin-bottom:.25rem}
+.ph:first-child{grid-row:span 2}
+.note{margin-top:1rem;color:#4C565C;font-size:.95rem}
+
+/* oblast */
+.oblast{background:var(--antracit);color:#fff}
+.oblast .head p{color:#C3CACD}
+.mista{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:0}
+.mista li{border:1.5px solid #59626A;border-radius:4px;padding:.55rem .95rem;font-weight:500}
+.mista li.home{border-color:var(--oblouk);color:var(--oblouk)}
+
+/* FAQ */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--linka)}
+.faq summary{list-style:none;cursor:pointer;padding:1.3rem 2.5rem 1.3rem 0;position:relative;font-weight:700;font-size:1.12rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:.4rem;top:50%;width:.75rem;height:.75rem;border-right:2.5px solid var(--antracit);border-bottom:2.5px solid var(--antracit);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
+.faq details p{padding:0 0 1.4rem;color:#4C565C;max-width:62ch}
+
+/* poptávka */
+.poptavka{background:var(--plech);border-top:2px solid var(--antracit)}
+.pop-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem}
+.kontakt{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.1rem}
+.kontakt li{display:grid;gap:.1rem;color:#4C565C;font-size:.95rem}
+.kontakt a,.kontakt span{font-weight:700;font-size:1.25rem;color:var(--ink);text-decoration:none}
+.kontakt a:hover{color:var(--oblouk-tmavy)}
+form{display:grid;gap:1.1rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+label{display:grid;gap:.4rem;font-weight:700;font-size:.95rem}
+input,select,textarea{font:400 1rem var(--text);color:var(--ink);background:#fff;border:1.5px solid var(--linka);border-radius:4px;padding:.8rem .9rem;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--oblouk-tmavy);outline:none;box-shadow:0 0 0 3px rgba(58,166,217,.3)}
+textarea{min-height:8rem;resize:vertical}
+input[type=file]{padding:.6rem;background:var(--zinek)}
+.hint{font-weight:400;color:#4C565C;font-size:.88rem}
+form .btn{justify-self:start;margin-top:.3rem}
+
+footer{background:var(--antracit-2);color:#AEB7BB;padding:2.5rem 0 6rem;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer b{color:#fff}
+footer a{color:#fff;text-decoration:none}
+
+.callbar{display:none}
+
+@media (max-width:900px){
+  .top nav a:not(.tel){display:none}
+  .hero{padding-top:6.5rem}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{padding-bottom:0}
+  .gate{max-width:520px;margin:1rem auto 0}
+  .head{grid-template-columns:1fr;gap:1rem}
+  .items{grid-template-columns:1fr 1fr}
+  .item,.item:not(:nth-child(3n+1)){padding:1.75rem 1.25rem 2rem 0;border-left:0}
+  .item:nth-child(2n){padding-left:1.25rem;border-left:1px solid var(--linka)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:2.5rem}
+  .steps li:nth-child(2)::after{display:none}
+  .photos{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}
+  .ph:first-child{grid-column:span 2;grid-row:auto}
+  .pop-grid{grid-template-columns:1fr;gap:2.5rem}
+  section{padding:4.5rem 0}
+}
+@media (max-width:560px){
+  .items{grid-template-columns:1fr}
+  .item,.item:nth-child(2n){padding:1.6rem 0 1.8rem;border-left:0}
+  .steps{grid-template-columns:1fr}
+  .steps li::after{display:none}
+  .row2{grid-template-columns:1fr}
+  .hero .actions .btn{flex:1 1 100%}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;position:fixed;inset:auto 0 0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--antracit-2);z-index:10}
+  .callbar .btn{min-height:3rem;padding:0 .8rem}
+}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#">TŮMA<small>zámečnictví · Kamenický Šenov</small></a>
+  <nav aria-label="Hlavní">
+   <a href="#vyroba">Co vyrábím</a>
+   <a href="#postup">Jak to probíhá</a>
+   <a href="#oblast">Kde pracuju</a>
+   <a class="tel" href="tel:+420777132966">777 132 966</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <h1 id="h1">Brány, ploty a&nbsp;zábradlí na&nbsp;míru</h1>
+   <p class="lead">Zaměřím, vyrobím v dílně a namontuju. Ocelové konstrukce i zakázková kovovýroba pro domy, firmy i obce v okolí Kamenického Šenova.</p>
+   <div class="actions">
+    <a class="btn btn-arc" href="tel:+420777132966"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>Zavolat 777 132 966</a>
+    <a class="btn btn-line" href="#poptavka">Poslat poptávku s fotkou</a>
+   </div>
+   <p class="where">Tůma Tomáš s.r.o. · firma od roku 2016</p>
+  </div>
+
+  <svg class="gate" viewBox="0 0 560 470" role="img" aria-label="Výkres brány s kótou šířky">
+   <!-- kóta -->
+   <g class="fade" style="--d:1.5s">
+    <path class="dim" d="M60 40v28M500 40v28M60 54h440"/>
+    <path class="dim" d="M60 54l12-6v12zM500 54l-12-6v12z" style="fill:var(--oblouk)"/>
+    <text class="dimtxt" x="280" y="40" text-anchor="middle">šířka podle vás</text>
+   </g>
+   <!-- sloupky -->
+   <rect class="post fade" style="--d:.1s" x="36" y="90" width="24" height="330"/>
+   <rect class="post fade" style="--d:.1s" x="500" y="90" width="24" height="330"/>
+   <!-- rám křídel -->
+   <rect class="frame draw" style="--len:1300;--d:.2s" x="70" y="110" width="205" height="290"/>
+   <rect class="frame draw" style="--len:1300;--d:.2s" x="285" y="110" width="205" height="290"/>
+   <path class="rail draw" style="--len:420;--d:.55s" d="M70 160h420M70 350h420"/>
+   <!-- výplň -->
+   <g class="draw-bars">
+    <path class="bar draw" style="--len:190;--d:.7s" d="M95 160v190"/>
+    <path class="bar draw" style="--len:190;--d:.74s" d="M120 160v190"/>
+    <path class="bar draw" style="--len:190;--d:.78s" d="M145 160v190"/>
+    <path class="bar draw" style="--len:190;--d:.82s" d="M170 160v190"/>
+    <path class="bar draw" style="--len:190;--d:.86s" d="M195 160v190"/>
+    <path class="bar draw" style="--len:190;--d:.9s"  d="M220 160v190"/>
+    <path class="bar draw" style="--len:190;--d:.94s" d="M245 160v190"/>
+    <path class="bar draw" style="--len:190;--d:.98s" d="M310 160v190"/>
+    <path class="bar draw" style="--len:190;--d:1.02s" d="M335 160v190"/>
+    <path class="bar draw" style="--len:190;--d:1.06s" d="M360 160v190"/>
+    <path class="bar draw" style="--len:190;--d:1.1s"  d="M385 160v190"/>
+    <path class="bar draw" style="--len:190;--d:1.14s" d="M410 160v190"/>
+    <path class="bar draw" style="--len:190;--d:1.18s" d="M435 160v190"/>
+    <path class="bar draw" style="--len:190;--d:1.22s" d="M460 160v190"/>
+   </g>
+   <!-- panty a zámek -->
+   <g class="fade" style="--d:1.3s">
+    <rect x="60" y="130" width="14" height="10" fill="#C9D0D3"/>
+    <rect x="60" y="370" width="14" height="10" fill="#C9D0D3"/>
+    <rect x="486" y="130" width="14" height="10" fill="#C9D0D3"/>
+    <rect x="486" y="370" width="14" height="10" fill="#C9D0D3"/>
+    <rect x="262" y="236" width="36" height="40" rx="2" fill="#4A5258" stroke="#C9D0D3" stroke-width="2"/>
+    <circle cx="280" cy="250" r="3.5" fill="#C9D0D3"/>
+    <path d="M280 254v10" stroke="#C9D0D3" stroke-width="3"/>
+   </g>
+   <!-- terén -->
+   <path class="ground" d="M0 420h560"/>
+   <path class="hatch" d="M10 432l12-12M40 432l12-12M70 432l12-12M100 432l12-12M130 432l12-12M160 432l12-12M190 432l12-12M220 432l12-12M250 432l12-12M280 432l12-12M310 432l12-12M340 432l12-12M370 432l12-12M400 432l12-12M430 432l12-12M460 432l12-12M490 432l12-12M520 432l12-12"/>
+  </svg>
+ </div>
+</section>
+
+<section id="vyroba" aria-labelledby="h-vyroba">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="h-vyroba">Co vyrábím</h2>
+   <p>Nejen zámky. Každý kus dělám podle vašich rozměrů a přání, od jednoho zábradlí po ocelovou konstrukci haly.</p>
+  </div>
+  <div class="items">
+   <article class="item">
+    <svg viewBox="0 0 190 90" aria-hidden="true"><path d="M8 82V14M182 82V14M14 20h80v62H14zM96 20h80v62H96zM14 36h162M14 70h162M28 36v34M42 36v34M56 36v34M70 36v34M84 36v34M110 36v34M124 36v34M138 36v34M152 36v34M166 36v34"/></svg>
+    <h3>Brány a vrata</h3>
+    <p>Křídlové i posuvné brány, branky a vjezdová vrata. Připravené i na pohon.</p>
+    <a href="#poptavka" data-typ="Brána nebo vrata">Poptat bránu</a>
+   </article>
+   <article class="item">
+    <svg viewBox="0 0 190 90" aria-hidden="true"><path d="M4 84h182M14 84V18M70 84V18M126 84V18M182 84V18M14 30h168M14 72h168M28 30v42M42 30v42M56 30v42M84 30v42M98 30v42M112 30v42M140 30v42M154 30v42M168 30v42"/></svg>
+    <h3>Ploty</h3>
+    <p>Ocelová pole a sloupky k podezdívce nebo do patek. Navážu na stávající plot.</p>
+    <a href="#poptavka" data-typ="Plot">Poptat plot</a>
+   </article>
+   <article class="item">
+    <svg viewBox="0 0 190 90" aria-hidden="true"><path d="M6 84l60-50h118M10 80V30M44 52V18M78 34V6M118 34V6M158 34V6M10 30l34-12h140M24 68V38M58 40V24"/><path class="k" d="M6 88h178"/></svg>
+    <h3>Zábradlí</h3>
+    <p>Na schody, balkony, terasy i rampy. Venkovní i do interiéru.</p>
+    <a href="#poptavka" data-typ="Zábradlí">Poptat zábradlí</a>
+   </article>
+   <article class="item">
+    <svg viewBox="0 0 190 90" aria-hidden="true"><path d="M10 84h30V70h26V56h26V42h26V28h26V14h36M10 84l136-70M40 84l136-70"/></svg>
+    <h3>Schodiště</h3>
+    <p>Ocelová schodiště rovná i lomená, venkovní požární i do dílny.</p>
+    <a href="#poptavka" data-typ="Schodiště">Poptat schodiště</a>
+   </article>
+   <article class="item">
+    <svg viewBox="0 0 190 90" aria-hidden="true"><path d="M20 84V20M170 84V20M14 84h12M164 84h12M20 20h150M20 46h150M20 20l30 26 30-26 30 26 30-26 30 26"/></svg>
+    <h3>Ocelové konstrukce</h3>
+    <p>Přístřešky, pergoly, nosníky, plošiny a menší haly. Svařované i šroubované.</p>
+    <a href="#poptavka" data-typ="Ocelová konstrukce">Poptat konstrukci</a>
+   </article>
+   <article class="item">
+    <svg viewBox="0 0 190 90" aria-hidden="true"><path d="M60 14h70M60 76h70M95 14v62M60 14v10M130 14v10M60 76V66M130 76V66"/><path class="k" d="M30 14v62M24 14h12M24 76h12"/></svg>
+    <h3>Zakázková kovovýroba</h3>
+    <p>Díly podle výkresu nebo vzorku. Obrábění, svařování, kusová výroba i opravy.</p>
+    <a href="#poptavka" data-typ="Kovovýroba na zakázku">Poslat výkres</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="postup" class="postup" aria-labelledby="h-postup">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="h-postup">Jak to probíhá</h2>
+   <p>Od prvního telefonátu po hotovou montáž jednáte se mnou.</p>
+  </div>
+  <ol class="steps">
+   <li><h3>Pošlete fotku</h3><p>Zavolejte nebo vyplňte poptávku. Fotka místa mi hodně pomůže.</p></li>
+   <li><h3>Přijedu zaměřit</h3><p>Změřím místo a domluvíme tvar, výplň a povrchovou úpravu.</p></li>
+   <li><h3>Cena a termín</h3><p>Dostanete nezávaznou nabídku. Do výroby jde až po vašem souhlasu.</p></li>
+   <li><h3>Výroba a montáž</h3><p>Vyrobím v dílně v Kamenickém Šenově a na místě namontuju.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section aria-labelledby="h-realizace">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="h-realizace">Hotové zakázky</h2>
+   <p>Ukázky práce z posledních let.</p>
+  </div>
+  <div class="photos">
+   <div class="ph"><span><b>Posuvná brána</b>Fotku doplníme</span></div>
+   <div class="ph"><span><b>Zábradlí na terasu</b>Fotku doplníme</span></div>
+   <div class="ph"><span><b>Plot</b>Fotku doplníme</span></div>
+   <div class="ph"><span><b>Schodiště</b>Fotku doplníme</span></div>
+   <div class="ph"><span><b>Přístřešek</b>Fotku doplníme</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="oblast" class="oblast" aria-labelledby="h-oblast">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="h-oblast">Kde pracuju</h2>
+   <p>Dílna je v Kamenickém Šenově. Na zaměření a montáž jezdím do okolí asi 30&nbsp;km. Na větší zakázku i dál, stačí se zeptat.</p>
+  </div>
+  <ul class="mista">
+   <li class="home">Kamenický Šenov</li>
+   <li>Nový Bor</li>
+   <li>Česká Kamenice</li>
+   <li>Česká Lípa</li>
+   <li>Děčín</li>
+   <li>Cvikov</li>
+   <li>Kytlice</li>
+   <li>Lužické hory</li>
+  </ul>
+ </div>
+</section>
+
+<section aria-labelledby="h-faq">
+ <div class="wrap">
+  <div class="head">
+   <h2 id="h-faq">Časté otázky</h2>
+  </div>
+  <div class="faq">
+   <details>
+    <summary>Kolik stojí brána nebo plot?</summary>
+    <p>Záleží na rozměrech, výplni a povrchové úpravě. Po zaměření dostanete přesnou nabídku zdarma. Pro rychlý odhad mi pošlete fotku a přibližné rozměry.</p>
+   </details>
+   <details>
+    <summary>Děláte jen zámky, nebo i brány a zábradlí?</summary>
+    <p>Brány, ploty, zábradlí, schodiště i ocelové konstrukce. Všechno vyrábím na míru ve vlastní dílně.</p>
+   </details>
+   <details>
+    <summary>Vezmete i menší zakázku nebo opravu?</summary>
+    <p>Ano, zavolejte. Domluvíme se, co a kdy půjde udělat.</p>
+   </details>
+   <details>
+    <summary>Uděláte díl podle výkresu?</summary>
+    <p>Ano. Pošlete výkres nebo fotku vzorku přes poptávku a ozvu se s cenou.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section id="poptavka" class="poptavka" aria-labelledby="h-pop">
+ <div class="wrap pop-grid">
+  <div>
+   <h2 id="h-pop">Poptávka</h2>
+   <p style="margin-top:1rem;color:#4C565C;max-width:30rem">Napište, co potřebujete, a přiložte fotku místa. Ozvu se a domluvíme zaměření.</p>
+   <ul class="kontakt">
+    <li>Telefon <a href="tel:+420777132966">777 132 966</a></li>
+    <li>E-mail <a href="mailto:tuma.tt@seznam.cz">tuma.tt@seznam.cz</a></li>
+    <li>Adresa <span>Prácheň 178, 471 14 Kamenický Šenov</span></li>
+   </ul>
+  </div>
+  <form action="https://formsubmit.co/tuma.tt@seznam.cz" method="POST" enctype="multipart/form-data">
+   <input type="hidden" name="_subject" value="Nová poptávka z webu">
+   <input type="hidden" name="_captcha" value="false">
+   <input type="hidden" name="_template" value="table">
+   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+   <div class="row2">
+    <label>Jméno<input name="jmeno" required autocomplete="name"></label>
+    <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+   </div>
+   <div class="row2">
+    <label>Obec<input name="obec" required></label>
+    <label>Co potřebujete
+     <select name="typ" id="typ">
+      <option>Brána nebo vrata</option>
+      <option>Plot</option>
+      <option>Zábradlí</option>
+      <option>Schodiště</option>
+      <option>Ocelová konstrukce</option>
+      <option>Kovovýroba na zakázku</option>
+      <option>Oprava nebo jiné</option>
+     </select>
+    </label>
+   </div>
+   <label>Popis a přibližné rozměry<textarea name="popis" placeholder="Např. posuvná brána 4 m na vjezd, podezdívka už stojí."></textarea></label>
+   <label><span>Fotka nebo výkres <span class="hint">(nepovinné)</span></span><input type="file" name="priloha" accept="image/*,.pdf"></label>
+   <button class="btn btn-dark" type="submit">Odeslat poptávku</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><b>Tůma Tomáš s.r.o.</b><br>Zámečnictví a kovovýroba<br>IČO 05070694 · Prácheň 178, 471 14 Kamenický Šenov</div>
+  <div><a href="tel:+420777132966">777 132 966</a><br><a href="mailto:tuma.tt@seznam.cz">tuma.tt@seznam.cz</a></div>
+ </div>
+</footer>
+
+<div class="callbar">
+ <a class="btn btn-arc" href="tel:+420777132966">Zavolat</a>
+ <a class="btn btn-line" href="#poptavka">Poptávka</a>
+</div>
+
+<script>
+document.querySelectorAll('[data-typ]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('typ').value=a.dataset.typ}));
+</script>
+</body>
+</html>
